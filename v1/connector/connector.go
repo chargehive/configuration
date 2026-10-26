@@ -32,6 +32,10 @@ type Connector struct {
 	ConfigAuth      string          `json:"configAuth,omitempty" yaml:"configAuth,omitempty"`
 	EnablePCIB      bool            `json:"enablePCIB,omitempty" yaml:"enablePCIB,omitempty"`
 	SCAConnectorID  string          `json:"scaConnectorID,omitempty" yaml:"scaConnectorID,omitempty"`
+	// MIDAliases are the other merchant ids this connector's account has been known by:
+	// earlier, incorrect values of its MID, so tokens and transactions recorded against
+	// them still belong to it.
+	MIDAliases []string `json:"midAliases,omitempty" yaml:"midAliases,omitempty"`
 }
 
 // GetKind returns the Connector kind
