@@ -1,19 +1,20 @@
 # SCA (Secure Customer Authentication) Policy
-The cascade policy defines the behaviour of how failed attempts are retried through different connectors
+The SCA policy controls how matching charges use 3DS authentication.
 
 ## Format
 As with all configs, the standard wrapper is used.
 
 ```json5
 {
-  "kind": "PolicySCA",                  // Must be set to "PolicyMethodUpgrade"
+  "kind": "PolicySCA",                  // Must be set to "PolicySCA"
   "metadata": {
     "projectId": "test-project",        // Must be set to the ChargeHive Project ID you were issued with
-    "name": "sca-policy"                // Set this to a memorable name for the method lock policy, no spaces, all lowercase
+    "name": "sca-policy"                // Set this to a memorable name for the SCA policy, no spaces, all lowercase
   },
   "specVersion": "v1",                  // Must be set to the correct version
   "selector": {},                       // May be used to apply this to a subset of charges
   "spec": {
+    "authenticationIndicator": "02",    // Optional GPayments override for matching charges
     "shouldIdentify": true,             // Enable or disable identification step
     "shouldChallengeOptional": true,    // If challenge is optional from issuer, use this value to decide
     "shouldByPassChallenge": "",        // If challenge is required, override with this value (see below for options)
@@ -26,6 +27,7 @@ As with all configs, the standard wrapper is used.
 ## Definition
 FieldName | Required | Default | Definition 
 ---:|---|---|:---
+authenticationIndicator |false| Automatic | GPayments sends `"02"` for subscriptions, renewals and merchant-initiated requests and `"01"` for customer-initiated one-offs. Set `"01"` to force payment and omit recurring terms or `"02"` to force recurring and include frequency and expiry. Quote the value in YAML.
 shouldIdentify |false| false | Indicates if the identification stages should take place
 shouldChallengeOptional|false| false | Challenge based on an optional response from the connector (setting this to false will not display the challenge)
 [shouldByPassChallenge](#shouldbypasschallenge-definition)|false| false | If the challenge is required, bypassing this will attempt an auth without displaying the challenge

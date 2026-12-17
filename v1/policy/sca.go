@@ -67,6 +67,10 @@ type ScaPolicy struct {
 	// if true and an "U" response is returned from the connector; proceed to auth anyway
 	ShouldAuthOnU *bool `json:"shouldAuthOnU" yaml:"shouldAuthOnU" validate:"required"`
 
+	// AuthenticationIndicator overrides the 3DS requestor authentication indicator.
+	// Quote "01" (payment) or "02" (recurring) in YAML to preserve the leading zero.
+	AuthenticationIndicator string `json:"authenticationIndicator,omitempty" yaml:"authenticationIndicator,omitempty" validate:"omitempty,oneof=01 02"`
+
 	ChallengePreference ChallengePreference `json:"challengePreference" yaml:"challengePreference" validate:"omitempty,oneof=no-preference no-challenge request mandate"`
 }
 

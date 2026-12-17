@@ -1,6 +1,10 @@
 package policy
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/go-playground/validator/v10"
+)
 
 func boolPtr(v bool) *bool { return &v }
 
@@ -62,6 +66,17 @@ func TestScaPolicyFlagDefaults(t *testing.T) {
 					t.Errorf("%s set to %v: got %v", test.name, explicit, got)
 				}
 			})
+		}
+	}
+}
+
+func TestScaAuthenticationIndicator(t *testing.T) {
+	validate := validator.New()
+	for _, value := range []string{"", "01", "02", "1", "03", "payment"} {
+		err := validate.StructPartial(ScaPolicy{AuthenticationIndicator: value}, "AuthenticationIndicator")
+		valid := value == "" || value == "01" || value == "02"
+		if (err == nil) != valid {
+			t.Errorf("authenticationIndicator %q: valid = %v, error = %v", value, valid, err)
 		}
 	}
 }
